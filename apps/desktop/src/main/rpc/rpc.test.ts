@@ -72,6 +72,22 @@ describe('createIpaResolver', () => {
     })
   })
 
+  it('opens only absolute .ipa paths: the window cannot name any other file', async () => {
+    const dir = await tempDir()
+    const secret = join(dir, 'secret.zip')
+    await writeFile(secret, 'not for a device')
+    const resolve = createIpaResolver({
+      http: { request: vi.fn() },
+      store: createFileDownloadStore(dir)
+    })
+    const signal = new AbortController().signal
+
+    for (const path of [secret, 'relative/app.ipa', `${secret}.txt`])
+      await expect(
+        resolve({ kind: 'file', path }, signal)
+      ).rejects.toMatchObject({ code: ErrorCode.InvalidBundle })
+  })
+
   it('downloads a URL into the download store', async () => {
     const http: HttpClient = {
       request: async ({ url }) =>
