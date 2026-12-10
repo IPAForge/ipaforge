@@ -1,6 +1,7 @@
 // Opens the IPAs the UI names: a picked file is read where it is; a URL is downloaded into the download store first.
 // Catalog apps never get here: the install flows download and verify them themselves.
 import { createHash } from 'node:crypto'
+import { extname, isAbsolute } from 'node:path'
 
 import { nodeFileSource } from '@desktop/main/adapters/file-source.ts'
 import type { DownloadStore } from '@ipaforge/catalog'
@@ -17,7 +18,19 @@ export type IpaResolverDeps = {
   readonly store: DownloadStore
 }
 
+/**
+ * The window names the file, so a compromised window must not be able to point main at any file on the disk (a
+ * signed copy of it would reach a device or a folder). Only a path that ends in `.ipa` and is absolute is read; the
+ * file dialog and a dropped file both give exactly that.
+ */
+const isIpaPath = (path: string): boolean =>
+  isAbsolute(path) && extname(path).toLowerCase() === '.ipa'
+
 const openFile = async (path: string): Promise<FileSource> => {
+  if (!isIpaPath(path))
+    throw new IPAForgeError(ErrorCode.InvalidBundle, {
+      message: 'only an absolute path to a .ipa file can be opened'
+    })
   try {
     return await nodeFileSource(path)
   } catch (cause) {
