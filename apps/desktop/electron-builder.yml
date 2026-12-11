@@ -13,6 +13,16 @@ files:
   - out/**
   - package.json
 asar: true
+# Electron fuses, flipped at packaging time. The app never runs as plain Node, takes no NODE_OPTIONS or inspector flags,
+# and loads code only from its signed-in-place asar, whose hash Electron checks at start. file:// keeps its default
+# privileges: the window loads its own renderer from disk.
+electronFuses:
+  runAsNode: false
+  enableCookieEncryption: true
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
 npmRebuild: false
 artifactName: ${productName}-${version}-${os}-${arch}.${ext}
 # Where updates will come from. Nothing is uploaded from here (`--publish never`); it makes electron-builder write
