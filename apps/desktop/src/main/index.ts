@@ -35,6 +35,7 @@ import {
   restrictPermissions
 } from '@desktop/main/security.ts'
 import { trustSystemCertificates } from '@desktop/main/system-trust.ts'
+import { createTray, showWindow } from '@desktop/main/tray.ts'
 import { electronUpdaterPort } from '@desktop/main/updates/electron-updater.ts'
 import { createFetchJson } from '@desktop/main/updates/fetch-json.ts'
 import { installKind } from '@desktop/main/updates/install-kind.ts'
@@ -144,10 +145,8 @@ const start = (logging: MainLogging): void => {
   app.on('web-contents-created', (_event, contents) =>
     lockDownWebContents(contents, logger, (url) => shell.openExternal(url))
   )
-  // macOS keeps the app running without windows; every other OS quits with the last one.
-  app.on('window-all-closed', () => {
-    if (process.platform !== 'darwin') app.quit()
-  })
+  // Closing the window hides it to the tray (Quit in the tray menu, or the system's, is the way out), so the app never
+  // reaches `window-all-closed` while it runs.
   app
     .whenReady()
     .then(() => {
@@ -169,10 +168,22 @@ const start = (logging: MainLogging): void => {
       app.on('before-quit', () => {
         isQuitting = true
       })
-      app.on('activate', () => {
-        if (!isQuitting && BrowserWindow.getAllWindows().length === 0)
-          openWindow(logger, connect)
+      const showMain = () => {
+        const [window] = BrowserWindow.getAllWindows()
+        if (window) showWindow(window)
+        else if (!isQuitting) openWindow(logger, connect)
+      }
+      app.on('browser-window-created', (_event, window) => {
+        window.on('close', (closing) => {
+          if (isQuitting) return
+          closing.preventDefault()
+          window.hide()
+        })
       })
+      app.on('activate', showMain)
+      // Held for the app's life: a garbage-collected Tray disappears.
+      const tray = createTray(showMain)
+      app.on('quit', () => tray.destroy())
       openWindow(logger, connect)
     })
     .catch((error: unknown) => logger.error('could not start', { error }))
