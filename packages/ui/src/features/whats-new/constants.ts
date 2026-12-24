@@ -41,6 +41,34 @@ export const noteKindDots = {
  */
 export const RELEASE_NOTES: readonly ReleaseNotes[] = [
   {
+    version: '0.1.0-alpha.10',
+    date: '2026-12-24',
+    lead: 'Apple ID sign-in works again, and IPAForge now speaks 30 more languages.',
+    items: [
+      {
+        kind: 'new',
+        title: '30 more languages',
+        text: 'Choose yours in Settings.'
+      },
+      {
+        kind: 'changed',
+        text: 'Closing the window now keeps IPAForge running in the tray, so installs and automatic refresh go on. Quit from the tray menu.'
+      },
+      {
+        kind: 'changed',
+        text: 'Security is tighter: Wi-Fi connections to a device must be encrypted, and the app is harder to misuse.'
+      },
+      {
+        kind: 'fixed',
+        text: 'Signing in no longer fails with "Apple\'s servers are unavailable".'
+      },
+      {
+        kind: 'fixed',
+        text: 'Installing SideStore no longer stays on "Place pairing file" for good.'
+      }
+    ]
+  },
+  {
     version: '0.1.0-alpha.9',
     date: '2026-11-19',
     lead: 'A fix for the device check that could stay on "Checking the device..." for good.',
