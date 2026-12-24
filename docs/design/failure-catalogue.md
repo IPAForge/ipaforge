@@ -47,7 +47,7 @@
 | hsc 409 with `au = trustedDeviceSecondaryAuth` | A trusted-device code is needed, and Apple sends none until asked (Oct 2026: treating it as "already sent" left users with no code) | Ask for the push (`/auth/verify/trusteddevice`), go to code entry; **Send a new code** asks again |
 | -45061 | Anisette/ADI not provisioned | Re-provision automatically |
 | hsc 434 | Anisette resync required | Resync with `X-Apple-I-MD-DATA`, retry |
-| HTTP 503 / 429 | Edge block / rate limit | Backoff with jitter; status banner |
+| HTTP 503 / 429 | Edge block / rate limit (503 for `<macOS;` in `X-Mme-Client-Info`) | Send `<Mac OS X;`; backoff with jitter; status banner |
 | `fsaChallenge` / `keyNames` | Security-key 2FA | Unsupported; explain |
 | `authType: hsa` | Legacy 2FA, 4-digit code | Legacy code path |
 
