@@ -7,6 +7,10 @@ export const ANISETTE_SERIAL_NUMBER = '0'
 /** `X-Apple-I-TimeZone` for machine headers built on this computer. */
 export const ANISETTE_TIME_ZONE = 'UTC'
 
+/** Apple's edge answers HTTP 503 to `<macOS;…>` in `X-Mme-Client-Info`, which anisette servers still report. */
+export const acceptedClientInfo = (clientInfo: string): string =>
+  clientInfo.replace('<macOS;', '<Mac OS X;')
+
 /** `X-Mme-Device-Id`: the identifier's 16 bytes as a standard (lower-case) UUID. */
 export const deviceIdFor = (identifier: Uint8Array): string => {
   const hex = toHex(identifier).padEnd(32, '0').slice(0, 32)

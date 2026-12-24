@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest'
 
-import { validateServerUrl } from '@apple/domain/anisette.ts'
+import {
+  acceptedClientInfo,
+  validateServerUrl
+} from '@apple/domain/anisette.ts'
 
 describe('validateServerUrl', () => {
   it('normalises the address without its trailing slashes', () => {
@@ -30,5 +33,16 @@ describe('validateServerUrl', () => {
     const path = `${'/'.repeat(100_000)}x`
     const result = validateServerUrl(`https://ani.sidestore.io${path}`)
     expect(result.ok).toBe(true)
+  })
+})
+
+describe('acceptedClientInfo', () => {
+  it('renames the macOS token Apple refuses and leaves other systems alone', () => {
+    expect(acceptedClientInfo('<Mac15,7> <macOS;27.0;26A5378j> <x>')).toBe(
+      '<Mac15,7> <Mac OS X;27.0;26A5378j> <x>'
+    )
+    expect(acceptedClientInfo('<PC> <Windows;6.2(0,0);9200> <x>')).toBe(
+      '<PC> <Windows;6.2(0,0);9200> <x>'
+    )
   })
 })

@@ -2,7 +2,10 @@
 
 import { z } from 'zod'
 
-import { ANISETTE_SERIAL_NUMBER } from '@apple/domain/anisette.ts'
+import {
+  ANISETTE_SERIAL_NUMBER,
+  acceptedClientInfo
+} from '@apple/domain/anisette.ts'
 import type { AnisetteServer, ClientIdentity } from '@apple/domain/types.ts'
 import { nonEmpty } from '@apple/domain/values.ts'
 import { fetchApple } from '@apple/infrastructure/http.ts'
@@ -56,4 +59,6 @@ export const identityFromV1 = (
   result: V1Result,
   fallback: ClientIdentity
 ): ClientIdentity =>
-  result.clientInfo ? { ...fallback, clientInfo: result.clientInfo } : fallback
+  result.clientInfo
+    ? { ...fallback, clientInfo: acceptedClientInfo(result.clientInfo) }
+    : fallback

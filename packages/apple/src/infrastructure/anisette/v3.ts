@@ -7,6 +7,7 @@ import { z } from 'zod'
 import {
   ANISETTE_SERIAL_NUMBER,
   ANISETTE_TIME_ZONE,
+  acceptedClientInfo,
   appleTimestamp,
   deviceIdFor,
   localUserIdFor
@@ -77,7 +78,10 @@ export const fetchClientInfo = async (
   })
   const parsed = clientInfoSchema.parse(json(response.body))
 
-  return { clientInfo: parsed.client_info, userAgent: parsed.user_agent }
+  return {
+    clientInfo: acceptedClientInfo(parsed.client_info),
+    userAgent: parsed.user_agent
+  }
 }
 
 /** Headers Apple's provisioning endpoints expect from a machine with this identifier. */

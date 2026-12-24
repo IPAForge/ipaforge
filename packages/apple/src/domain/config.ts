@@ -17,7 +17,7 @@ export const DEFAULT_APPLE_CONFIG: AppleConfig = {
   },
   defaultIdentity: {
     clientInfo:
-      '<MacBookPro13,2> <macOS;13.1;22C65> <com.apple.AuthKit/1 (com.apple.akd/1.0)>',
+      '<MacBookPro13,2> <Mac OS X;13.1;22C65> <com.apple.AuthKit/1 (com.apple.akd/1.0)>',
     userAgent: 'akd/1.0 CFNetwork/1404.0.5 Darwin/22.3.0'
   },
   urlBagClientInfo:
