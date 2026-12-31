@@ -37,6 +37,6 @@ describe('createRemoteConfig', () => {
     const deps = depsServing({ serialNumber: 'a\r\nX: y' })
     await createRemoteConfig(deps)()
 
-    expect(deps.config.xcode.serialNumber).toBe('C02LKHBBFD57')
+    expect(deps.config.xcode.serialNumber).toBe('C02000000000')
   })
 })

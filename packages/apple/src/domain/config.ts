@@ -35,7 +35,7 @@ export const DEFAULT_APPLE_CONFIG: AppleConfig = {
     clientAppName: 'Xcode',
     clientBundleId: 'com.apple.dt.Xcode',
     // A placeholder serial; GrandSlam refuses `0` with -29004 (Dec 2026).
-    serialNumber: 'C02LKHBBFD57'
+    serialNumber: 'C02000000000'
   },
   remoteConfigUrl:
     'https://raw.githubusercontent.com/IPAForge/ipaforge/main/catalog/apple.json',
