@@ -107,6 +107,7 @@ pnpm --filter @ipaforge/desktop apple-probe forget      # delete saved accounts
 ```
 
 - Everything Apple-facing is in `packages/apple/src/domain/config.ts` and can be overridden: endpoints, client identity, the URL-bag identity, the `cpd` header list, the Xcode version and the anisette server list. When Apple changes something, the fix is usually there.
+- `catalog/apple.json` on `main` overrides the client info, user agent, serial number, calling app and Xcode version in running apps (read at most once an hour, built-in values otherwise). Change it to fix a refused sign-in without a release, and copy the change into `config.ts`.
 - `LOG_LEVEL=debug` logs the shape of every GrandSlam request and the status Apple returns, never secrets.
 - What Apple requires today, and what changed and why, is recorded in `docs/design/failure-catalogue.md`.
 

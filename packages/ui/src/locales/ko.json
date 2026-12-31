@@ -1133,8 +1133,7 @@
     "state": {
       "checking": "확인 중…",
       "signInNeeded": "로그인 필요",
-      "blocked": "이 기기에서 차단됨",
-      "unreachable": "Apple에 연결하지 못함"
+      "blocked": "이 기기에서 차단됨"
     },
     "inUse": "사용 중",
     "noTeams": "Apple이 응답하면 팀이 표시돼요.",

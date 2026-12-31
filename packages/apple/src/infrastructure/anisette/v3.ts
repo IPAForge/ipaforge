@@ -5,7 +5,6 @@
 import { z } from 'zod'
 
 import {
-  ANISETTE_SERIAL_NUMBER,
   ANISETTE_TIME_ZONE,
   acceptedClientInfo,
   appleTimestamp,
@@ -97,7 +96,7 @@ const machineHeaders = async (
   'X-Apple-I-Client-Time': appleTimestamp(deps.clock.now()),
   'X-Apple-I-TimeZone': ANISETTE_TIME_ZONE,
   'X-Apple-Locale': deps.config.locale,
-  'X-Apple-I-SRL-NO': ANISETTE_SERIAL_NUMBER
+  'X-Apple-I-SRL-NO': deps.config.xcode.serialNumber
 })
 
 const applePlist = async (
@@ -314,7 +313,7 @@ export const completeHeaders = async (
   ...oneTime,
   'X-Apple-I-MD-LU': await localUserIdFor(identifier),
   'X-Mme-Device-Id': deviceIdFor(identifier),
-  'X-Apple-I-SRL-NO': ANISETTE_SERIAL_NUMBER,
+  'X-Apple-I-SRL-NO': deps.config.xcode.serialNumber,
   'X-Apple-I-Client-Time': appleTimestamp(deps.clock.now()),
   'X-Apple-I-TimeZone': ANISETTE_TIME_ZONE,
   'X-Apple-Locale': deps.config.locale

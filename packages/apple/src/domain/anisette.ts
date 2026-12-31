@@ -2,8 +2,6 @@ import { toHex, trimEndChar } from '@ipaforge/kernel'
 
 export const ANISETTE_IDENTIFIER_BYTES = 16
 
-/** `X-Apple-I-SRL-NO`: anisette clients report no machine serial. */
-export const ANISETTE_SERIAL_NUMBER = '0'
 /** `X-Apple-I-TimeZone` for machine headers built on this computer. */
 export const ANISETTE_TIME_ZONE = 'UTC'
 

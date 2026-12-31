@@ -1133,8 +1133,7 @@
     "state": {
       "checking": "Checking…",
       "signInNeeded": "Sign-in needed",
-      "blocked": "Blocked on this device",
-      "unreachable": "Couldn't reach Apple"
+      "blocked": "Blocked on this device"
     },
     "inUse": "In use",
     "noTeams": "Teams appear once Apple has answered.",

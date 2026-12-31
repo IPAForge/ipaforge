@@ -1133,8 +1133,7 @@
     "state": {
       "checking": "Controleren…",
       "signInNeeded": "Aanmelden nodig",
-      "blocked": "Geblokkeerd op dit apparaat",
-      "unreachable": "Apple niet bereikt"
+      "blocked": "Geblokkeerd op dit apparaat"
     },
     "inUse": "In gebruik",
     "noTeams": "Teams verschijnen zodra Apple heeft geantwoord.",

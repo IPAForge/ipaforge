@@ -145,3 +145,22 @@ describe('an Apple ID whose session expired', () => {
     expect(button.textContent).not.toContain(t('accounts.state.signInNeeded'))
   })
 })
+
+describe('an Apple ID whose teams request failed', () => {
+  it('says why', async () => {
+    const user = userEvent.setup()
+    const { engine } = countingTeams(async () => {
+      throw new IPAForgeError(ErrorCode.InvalidCredentials)
+    })
+    await render({ engine })
+
+    await user.click(await accountButton(OLD))
+    const menu = await screen.findByRole('menu')
+
+    await waitFor(() =>
+      expect(menu.textContent).toContain(
+        t('errors.apple.invalid_credentials.title')
+      )
+    )
+  })
+})

@@ -1133,8 +1133,7 @@
     "state": {
       "checking": "Kontrollerar…",
       "signInNeeded": "Inloggning behövs",
-      "blocked": "Spärrat på den här enheten",
-      "unreachable": "Kunde inte nå Apple"
+      "blocked": "Spärrat på den här enheten"
     },
     "inUse": "Används",
     "noTeams": "Team visas när Apple har svarat.",

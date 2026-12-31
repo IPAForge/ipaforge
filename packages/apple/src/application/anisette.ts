@@ -19,6 +19,7 @@ import {
 } from '@apple/application/anisette/server-list.ts'
 import { createAnisetteSettingsStore } from '@apple/application/anisette/settings-store.ts'
 import { createAnisetteStateStore } from '@apple/application/anisette/state-store.ts'
+import { createRemoteConfig } from '@apple/application/remote-config.ts'
 import type { AnisetteService, ServerHealth } from '@apple/application/types.ts'
 import type { AnisetteData, AnisetteServer } from '@apple/domain/types.ts'
 import { errorMessage } from '@apple/domain/values.ts'
@@ -37,6 +38,7 @@ export const createAnisetteService = (
 ): AnisetteService => {
   const { logger, config } = deps
   const states = createAnisetteStateStore(deps.secrets)
+  const applyRemoteConfig = createRemoteConfig(deps)
   const settings = createAnisetteSettingsStore(deps.secrets, logger)
   const catalog: ServerCatalog = {
     deps,
@@ -107,6 +109,7 @@ export const createAnisetteService = (
       : fromV3(deps, states, server, signal)
 
   const get: AnisetteService['get'] = async (getOptions = {}) => {
+    await applyRemoteConfig()
     const ordered = await candidates(getOptions.preferred)
     const lastGood = await states.lastGood()
     const failures: { server: string; error: string }[] = []

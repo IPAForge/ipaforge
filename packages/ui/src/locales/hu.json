@@ -1133,8 +1133,7 @@
     "state": {
       "checking": "Ellenőrzés…",
       "signInNeeded": "Bejelentkezés szükséges",
-      "blocked": "Letiltva ezen az eszközön",
-      "unreachable": "Az Apple nem érhető el"
+      "blocked": "Letiltva ezen az eszközön"
     },
     "inUse": "Használatban",
     "noTeams": "A csapatok akkor jelennek meg, ha az Apple válaszolt.",

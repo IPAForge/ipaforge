@@ -37,6 +37,9 @@ export type AnisetteServer = {
 export type XcodeHeaders = {
   readonly appInfo: string
   readonly xcodeVersion: string
+  readonly clientAppName: string
+  readonly clientBundleId: string
+  readonly serialNumber: string
 }
 
 export type AppleTimeouts = {
@@ -51,7 +54,9 @@ export type AppleConfig = {
   readonly urlBagClientInfo: string
   /** Anisette headers copied into GrandSlam's client-provided data (`cpd`); others go nowhere. */
   readonly cpdAnisetteHeaders: readonly string[]
-  /** Used when the anisette server does not provide a client identity. */
+  /** `catalog/apple.json`: overrides `defaultIdentity` and `xcode` without an app release. */
+  readonly remoteConfigUrl: string
+  /** The Mac every v3 sign-in claims to be; for v1, used when the server names none. */
   readonly defaultIdentity: ClientIdentity
   readonly xcode: XcodeHeaders
   /** Remote, community-maintained anisette server list (`{ servers: [{ name, address }] }`). */
@@ -252,4 +257,6 @@ export type AnisetteState = {
   readonly identifier: Uint8Array
   /** Provisioning blob returned by a v3 server after the Apple handshake. */
   readonly adiPb?: Uint8Array
+  /** The client info and serial `adiPb` was provisioned under. */
+  readonly provisionedAs?: string
 }

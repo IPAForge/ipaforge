@@ -1133,8 +1133,7 @@
     "state": {
       "checking": "Menyemak…",
       "signInNeeded": "Perlu log masuk",
-      "blocked": "Disekat pada peranti ini",
-      "unreachable": "Tidak dapat mencapai Apple"
+      "blocked": "Disekat pada peranti ini"
     },
     "inUse": "Sedang digunakan",
     "noTeams": "Pasukan muncul setelah Apple menjawab.",

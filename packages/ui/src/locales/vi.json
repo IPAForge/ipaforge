@@ -1133,8 +1133,7 @@
     "state": {
       "checking": "Đang kiểm tra…",
       "signInNeeded": "Cần đăng nhập",
-      "blocked": "Bị chặn trên thiết bị này",
-      "unreachable": "Không thể kết nối với Apple"
+      "blocked": "Bị chặn trên thiết bị này"
     },
     "inUse": "Đang dùng",
     "noTeams": "Các nhóm sẽ hiện khi Apple đã phản hồi.",

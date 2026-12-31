@@ -17,16 +17,28 @@ export const DEFAULT_APPLE_CONFIG: AppleConfig = {
   },
   defaultIdentity: {
     clientInfo:
-      '<MacBookPro13,2> <Mac OS X;13.1;22C65> <com.apple.AuthKit/1 (com.apple.akd/1.0)>',
-    userAgent: 'akd/1.0 CFNetwork/1404.0.5 Darwin/22.3.0'
+      '<Mac16,6> <Mac OS X;27.2.1;26B131> <com.apple.AuthKit/1 (com.apple.akd/1.0)>',
+    userAgent: 'akd/1.0 CFNetwork/3896.200.61 Darwin/27.2.0'
   },
   urlBagClientInfo:
     '<Mac15,7> <macOS;27.0;26A5378j> <com.apple.AuthKit/1 (com.apple.akd/1.0)>',
-  cpdAnisetteHeaders: ['X-Mme-Device-Id', 'X-Apple-I-MD', 'X-Apple-I-MD-M'],
+  cpdAnisetteHeaders: [
+    'X-Mme-Device-Id',
+    'X-Apple-I-MD',
+    'X-Apple-I-MD-M',
+    'X-Apple-I-SRL-NO'
+  ],
   xcode: {
     appInfo: 'com.apple.gs.xcode.auth',
-    xcodeVersion: '27.0 (27A5218g)'
+    xcodeVersion: '27.0 (27A5218g)',
+    // Without the caller's name GrandSlam refuses `init` with -20970 (Dec 2026).
+    clientAppName: 'Xcode',
+    clientBundleId: 'com.apple.dt.Xcode',
+    // A placeholder serial; GrandSlam refuses `0` with -29004 (Dec 2026).
+    serialNumber: 'C02LKHBBFD57'
   },
+  remoteConfigUrl:
+    'https://raw.githubusercontent.com/IPAForge/ipaforge/main/catalog/apple.json',
   anisetteServerListUrl: 'https://servers.sidestore.io/servers.json',
   anisetteServerListMaxAgeMs: 60 * 60 * 1000,
   anisetteServerListRetryMs: 60 * 1000,

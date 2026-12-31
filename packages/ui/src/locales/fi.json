@@ -1133,8 +1133,7 @@
     "state": {
       "checking": "Tarkistetaan…",
       "signInNeeded": "Kirjautuminen tarvitaan",
-      "blocked": "Estetty tällä laitteella",
-      "unreachable": "Appleä ei tavoitettu"
+      "blocked": "Estetty tällä laitteella"
     },
     "inUse": "Käytössä",
     "noTeams": "Tiimit ilmestyvät, kun Apple on vastannut.",
