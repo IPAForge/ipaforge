@@ -41,6 +41,21 @@ export const noteKindDots = {
  */
 export const RELEASE_NOTES: readonly ReleaseNotes[] = [
   {
+    version: '0.1.0-alpha.11',
+    date: '2026-12-31',
+    lead: 'Apple ID sign-in works again.',
+    items: [
+      {
+        kind: 'fixed',
+        text: 'Signing in no longer fails with "Wrong Apple ID or password" for a correct one, or with "Unexpected answer from Apple". You may be asked for a verification code once.'
+      },
+      {
+        kind: 'changed',
+        text: "When an Apple ID's teams can't be loaded, its row now says why."
+      }
+    ]
+  },
+  {
     version: '0.1.0-alpha.10',
     date: '2026-12-24',
     lead: 'Apple ID sign-in works again, and IPAForge now speaks 30 more languages.',
