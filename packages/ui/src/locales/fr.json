@@ -1133,8 +1133,7 @@
     "state": {
       "checking": "Vérification…",
       "signInNeeded": "Connexion requise",
-      "blocked": "Bloqué sur cet appareil",
-      "unreachable": "Apple injoignable"
+      "blocked": "Bloqué sur cet appareil"
     },
     "inUse": "Utilisé",
     "noTeams": "Les équipes apparaissent quand Apple a répondu.",

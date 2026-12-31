@@ -1133,8 +1133,7 @@
     "state": {
       "checking": "Wird geprüft…",
       "signInNeeded": "Anmeldung nötig",
-      "blocked": "Auf diesem Gerät gesperrt",
-      "unreachable": "Apple nicht erreichbar"
+      "blocked": "Auf diesem Gerät gesperrt"
     },
     "inUse": "In Verwendung",
     "noTeams": "Teams erscheinen, sobald Apple geantwortet hat.",

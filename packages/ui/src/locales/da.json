@@ -1133,8 +1133,7 @@
     "state": {
       "checking": "Tjekker…",
       "signInNeeded": "Login påkrævet",
-      "blocked": "Blokeret på denne enhed",
-      "unreachable": "Kunne ikke nå Apple"
+      "blocked": "Blokeret på denne enhed"
     },
     "inUse": "I brug",
     "noTeams": "Hold vises, når Apple har svaret.",

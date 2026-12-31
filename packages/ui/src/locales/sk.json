@@ -1133,8 +1133,7 @@
     "state": {
       "checking": "Kontrolujem…",
       "signInNeeded": "Vyžaduje prihlásenie",
-      "blocked": "Zablokované v tomto zariadení",
-      "unreachable": "Apple sa nepodarilo kontaktovať"
+      "blocked": "Zablokované v tomto zariadení"
     },
     "inUse": "Používa sa",
     "noTeams": "Tímy sa zobrazia, keď Apple odpovie.",

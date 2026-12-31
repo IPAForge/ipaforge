@@ -84,6 +84,11 @@ const assertStepOk = (
   try {
     assertGsaOk(step.status, operation)
   } catch (error) {
+    deps.logger.info('sign-in refused', {
+      operation,
+      gsaCode: step.status.ec,
+      hsc: step.status.hsc
+    })
     throw checkSkew(deps, step.clockSkewMs, error as IPAForgeError)
   }
 }

@@ -1133,8 +1133,7 @@
     "state": {
       "checking": "確認中…",
       "signInNeeded": "サインインが必要",
-      "blocked": "このデバイスでブロック中",
-      "unreachable": "Appleに接続できません"
+      "blocked": "このデバイスでブロック中"
     },
     "inUse": "使用中",
     "noTeams": "Appleが応答するとチームが表示されます。",

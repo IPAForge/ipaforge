@@ -1,10 +1,12 @@
 import { useTranslation } from 'react-i18next'
 
+import { toIPAForgeError } from '@ipaforge/kernel'
 import { accountTone } from '@ui/features/accounts/constants.ts'
 import type { AccountView } from '@ui/features/accounts/types.ts'
 import { accountState } from '@ui/features/accounts/utils/account-state.ts'
 import { useTeams } from '@ui/hooks/queries/use-teams.ts'
 import { useFormat } from '@ui/hooks/use-format.ts'
+import { errorTitleKey } from '@ui/i18n/required-keys.ts'
 import type { Account } from '@ui/services/engine/types.ts'
 
 const NONE: AccountView = {
@@ -34,7 +36,11 @@ export const useAccountView = (
       team.isFree ? t('accounts.freeTeam', { name: team.name }) : team.name
     )
   )
-  const stateText = state === 'ready' ? undefined : t(`accounts.state.${state}`)
+  // A failed teams request says why, not just that it failed.
+  let stateText: string | undefined
+  if (state === 'unreachable')
+    stateText = t(errorTitleKey(toIPAForgeError(teamsQuery.error).code))
+  else if (state !== 'ready') stateText = t(`accounts.state.${state}`)
   const subtitle = stateText
     ? t('accounts.withState', {
         line: teams || account.appleId,

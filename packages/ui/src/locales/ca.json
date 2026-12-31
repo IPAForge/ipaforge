@@ -1133,8 +1133,7 @@
     "state": {
       "checking": "Comprovant…",
       "signInNeeded": "Cal iniciar la sessió",
-      "blocked": "Bloquejat en aquest dispositiu",
-      "unreachable": "No s’ha pogut accedir a Apple"
+      "blocked": "Bloquejat en aquest dispositiu"
     },
     "inUse": "En ús",
     "noTeams": "Els equips apareixen quan Apple ha respost.",

@@ -1133,8 +1133,7 @@
     "state": {
       "checking": "Memeriksa…",
       "signInNeeded": "Perlu masuk",
-      "blocked": "Diblokir di perangkat ini",
-      "unreachable": "Tidak bisa menjangkau Apple"
+      "blocked": "Diblokir di perangkat ini"
     },
     "inUse": "Sedang dipakai",
     "noTeams": "Tim muncul setelah Apple menjawab.",

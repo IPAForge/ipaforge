@@ -37,6 +37,7 @@ export const clientProvidedData = (
   createDict([
     // Apple's own clients send these flags as strings.
     ['bootstrap', 'true'],
+    ['capp', deps.config.xcode.clientAppName],
     ['icscrec', 'true'],
     ['loc', deps.config.locale],
     ['pbe', 'false'],

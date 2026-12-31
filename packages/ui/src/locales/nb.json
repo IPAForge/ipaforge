@@ -1133,8 +1133,7 @@
     "state": {
       "checking": "Sjekker…",
       "signInNeeded": "Innlogging kreves",
-      "blocked": "Blokkert på denne enheten",
-      "unreachable": "Kunne ikke nå Apple"
+      "blocked": "Blokkert på denne enheten"
     },
     "inUse": "I bruk",
     "noTeams": "Team vises når Apple har svart.",

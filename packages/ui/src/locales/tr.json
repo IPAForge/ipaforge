@@ -1133,8 +1133,7 @@
     "state": {
       "checking": "Denetleniyor…",
       "signInNeeded": "Oturum açmak gerekiyor",
-      "blocked": "Bu cihazda engellendi",
-      "unreachable": "Apple’a ulaşılamadı"
+      "blocked": "Bu cihazda engellendi"
     },
     "inUse": "Kullanımda",
     "noTeams": "Takımlar, Apple yanıt verdikten sonra görünür.",

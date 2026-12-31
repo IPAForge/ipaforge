@@ -1133,8 +1133,7 @@
     "state": {
       "checking": "Controllo…",
       "signInNeeded": "Serve un nuovo accesso",
-      "blocked": "Bloccato su questo dispositivo",
-      "unreachable": "Impossibile raggiungere Apple"
+      "blocked": "Bloccato su questo dispositivo"
     },
     "inUse": "In uso",
     "noTeams": "I team compaiono dopo la risposta di Apple.",

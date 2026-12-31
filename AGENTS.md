@@ -56,6 +56,7 @@ ipaforge/
 | `apps/desktop/src/main/engine.ts` | `createDesktopEngine()`: the Engine built from the Node adapters |
 | `apps/desktop/scripts/install-probe.ts` | Maintainer CLI: run the install flows against a real device and Apple account |
 | `catalog/sources.json` | What can be installed and where releases come from (fetched by the app from `main`) |
+| `catalog/apple.json` | What the app tells Apple about itself at sign-in (fetched from `main`; overrides `packages/apple/src/domain/config.ts`) |
 | `packages/catalog/src/index.ts` | Public catalog API (`createCatalog`: manifest, release resolution with mirrors, verified downloads) |
 | `packages/rpc/src/index.ts` | Public RPC API (`createRpcServer`, `createEngineClient`, `EngineClient`, `Transport`, in-memory transport; the update channel: `serveUpdates`, `createUpdateClient`, `UpdateSource`) |
 | `apps/desktop/src/main/rpc/` | Electron `MessagePortMain` transport and the IPA resolver (file path, URL download) |

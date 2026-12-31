@@ -1133,8 +1133,7 @@
     "state": {
       "checking": "Se verifică…",
       "signInNeeded": "Trebuie să te autentifici",
-      "blocked": "Blocat pe acest dispozitiv",
-      "unreachable": "Apple nu poate fi contactat"
+      "blocked": "Blocat pe acest dispozitiv"
     },
     "inUse": "În uz",
     "noTeams": "Echipele apar după ce răspunde Apple.",

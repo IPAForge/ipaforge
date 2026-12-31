@@ -19,7 +19,8 @@ const stateKey = (server: AnisetteServer): string =>
 
 const stateSchema = z.object({
   identifier: z.string(),
-  adiPb: z.string().optional()
+  adiPb: z.string().optional(),
+  provisionedAs: z.string().optional()
 })
 
 export type AnisetteStateStore = {
@@ -39,11 +40,12 @@ export const createAnisetteStateStore = (
     if (!raw) return undefined
     const parsed = stateSchema.safeParse(JSON.parse(utf8Decode(raw)))
     if (!parsed.success) return undefined
-    const { identifier, adiPb } = parsed.data
+    const { identifier, adiPb, provisionedAs } = parsed.data
 
     return compact({
       identifier: fromBase64(identifier),
-      adiPb: adiPb ? fromBase64(adiPb) : undefined
+      adiPb: adiPb ? fromBase64(adiPb) : undefined,
+      provisionedAs
     })
   },
   save: (server, state) =>
@@ -53,7 +55,8 @@ export const createAnisetteStateStore = (
         JSON.stringify(
           compact({
             identifier: toBase64(state.identifier),
-            adiPb: state.adiPb ? toBase64(state.adiPb) : undefined
+            adiPb: state.adiPb ? toBase64(state.adiPb) : undefined,
+            provisionedAs: state.provisionedAs
           })
         )
       )

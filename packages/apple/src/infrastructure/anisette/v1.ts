@@ -2,10 +2,7 @@
 
 import { z } from 'zod'
 
-import {
-  ANISETTE_SERIAL_NUMBER,
-  acceptedClientInfo
-} from '@apple/domain/anisette.ts'
+import { acceptedClientInfo } from '@apple/domain/anisette.ts'
 import type { AnisetteServer, ClientIdentity } from '@apple/domain/types.ts'
 import { nonEmpty } from '@apple/domain/values.ts'
 import { fetchApple } from '@apple/infrastructure/http.ts'
@@ -51,7 +48,7 @@ export const fetchV1 = async (
   const headers: Record<string, string> = {}
   for (const [key, value] of Object.entries(rest))
     if (typeof value === 'string') headers[key] = value
-  headers['X-Apple-I-SRL-NO'] ??= ANISETTE_SERIAL_NUMBER
+  headers['X-Apple-I-SRL-NO'] ??= deps.config.xcode.serialNumber
   return compact({ headers, clientInfo: nonEmpty(clientInfo) })
 }
 

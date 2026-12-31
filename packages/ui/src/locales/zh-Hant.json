@@ -1133,8 +1133,7 @@
     "state": {
       "checking": "正在檢查…",
       "signInNeeded": "需要登入",
-      "blocked": "已在此裝置上被封鎖",
-      "unreachable": "無法連上 Apple"
+      "blocked": "已在此裝置上被封鎖"
     },
     "inUse": "使用中",
     "noTeams": "Apple 回應後會顯示團隊。",

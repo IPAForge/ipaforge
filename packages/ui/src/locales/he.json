@@ -1133,8 +1133,7 @@
     "state": {
       "checking": "בודק…",
       "signInNeeded": "נדרשת התחברות",
-      "blocked": "חסום במכשיר הזה",
-      "unreachable": "לא הצלחנו להגיע ל-Apple"
+      "blocked": "חסום במכשיר הזה"
     },
     "inUse": "בשימוש",
     "noTeams": "צוותים יופיעו אחרי ש-Apple תענה.",

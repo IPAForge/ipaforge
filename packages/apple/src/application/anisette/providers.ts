@@ -11,7 +11,6 @@ import type {
 import { fetchV1, identityFromV1 } from '@apple/infrastructure/anisette/v1.ts'
 import {
   completeHeaders,
-  fetchClientInfo,
   getHeadersV3,
   provisionV3
 } from '@apple/infrastructure/anisette/v3.ts'
@@ -20,25 +19,6 @@ import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
 
 /** A rejected state is provisioned again once; a second rejection fails this server. */
 const V3_ATTEMPTS = 2
-
-/** The identity the server impersonates, or the default one when it does not say. */
-const identityFor = async (
-  deps: AppleDeps,
-  server: AnisetteServer
-): Promise<ClientIdentity> => {
-  try {
-    return await fetchClientInfo(deps, server)
-  } catch (error) {
-    deps.logger.debug(
-      'anisette server has no client_info; using the default identity',
-      {
-        server: server.name,
-        cause: error
-      }
-    )
-    return deps.config.defaultIdentity
-  }
-}
 
 const provisioned = async (
   deps: AppleDeps,
@@ -62,10 +42,19 @@ export const fromV3 = async (
   server: AnisetteServer,
   signal?: AbortSignal
 ): Promise<AnisetteData> => {
-  const identity = await identityFor(deps, server)
-  let state = (await states.load(server)) ?? {
-    identifier: deps.randomBytes(ANISETTE_IDENTIFIER_BYTES)
-  }
+  // A current Mac, not the one the server describes: Apple refuses old ones with -29004 (Dec 2026).
+  // Copied: the remote config may change the original between `init` and `complete`.
+  const identity = { ...deps.config.defaultIdentity }
+  // Apple ties `adi.pb`, and may refuse the identifier, per claimed machine: a changed one starts over.
+  const provisionedAs = `${identity.clientInfo} ${deps.config.xcode.serialNumber}`
+  const saved = await states.load(server)
+  let state: AnisetteState =
+    saved?.provisionedAs === provisionedAs
+      ? saved
+      : {
+          identifier: deps.randomBytes(ANISETTE_IDENTIFIER_BYTES),
+          provisionedAs
+        }
   for (let attempt = 0; attempt < V3_ATTEMPTS; attempt++) {
     signal?.throwIfAborted()
     const ready = await provisioned(deps, states, server, state, identity)
@@ -87,7 +76,7 @@ export const fromV3 = async (
       server: server.name,
       message: result.message
     })
-    state = { identifier: ready.identifier }
+    state = { identifier: ready.identifier, provisionedAs }
   }
   throw new IPAForgeError(ErrorCode.AnisetteNotProvisioned, {
     data: { server: server.name }

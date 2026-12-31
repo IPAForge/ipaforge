@@ -1133,8 +1133,7 @@
     "state": {
       "checking": "Provjera…",
       "signInNeeded": "Potrebna prijava",
-      "blocked": "Blokiran na ovom uređaju",
-      "unreachable": "Apple nije dostupan"
+      "blocked": "Blokiran na ovom uređaju"
     },
     "inUse": "Koristi se",
     "noTeams": "Timovi se pojavljuju kad Apple odgovori.",

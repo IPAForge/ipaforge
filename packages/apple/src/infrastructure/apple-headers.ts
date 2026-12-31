@@ -19,7 +19,9 @@ export const appleHeaders = (
   'User-Agent': anisette.identity.userAgent,
   'X-Mme-Client-Info': anisette.identity.clientInfo,
   'X-Xcode-Version': deps.config.xcode.xcodeVersion,
-  'X-Apple-App-Info': deps.config.xcode.appInfo
+  'X-Apple-App-Info': deps.config.xcode.appInfo,
+  'X-Apple-Client-App-Name': deps.config.xcode.clientAppName,
+  'X-Apple-I-Client-Bundle-Id': deps.config.xcode.clientBundleId
 })
 
 /** The `names` present in `headers`, in the order of `names`. */
