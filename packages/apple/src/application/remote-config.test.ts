@@ -30,13 +30,13 @@ describe('createRemoteConfig', () => {
 
     expect(deps.config.xcode.serialNumber).toBe('REMOTE')
     expect(deps.config.defaultIdentity.userAgent).toBe('agent')
-    expect(deps.config.xcode.clientAppName).toBe('Xcode')
+    expect(deps.config.xcode.clientAppName).toBe('IPAForge')
   })
 
   it('ignores a file with a header injection', async () => {
     const deps = depsServing({ serialNumber: 'a\r\nX: y' })
     await createRemoteConfig(deps)()
 
-    expect(deps.config.xcode.serialNumber).toBe('C02000000000')
+    expect(deps.config.xcode.serialNumber).toBe('C02000010000')
   })
 })

@@ -18,7 +18,9 @@ describe('appleHeaders', () => {
       { identity: DEFAULT_APPLE_CONFIG.defaultIdentity } as AnisetteData
     )
 
-    expect(headers['X-Apple-Client-App-Name']).toBe('Xcode')
-    expect(headers['X-Apple-I-Client-Bundle-Id']).toBe('com.apple.dt.Xcode')
+    expect(headers['X-Apple-Client-App-Name']).toBe('IPAForge')
+    expect(headers['X-Apple-I-Client-Bundle-Id']).toBe(
+      'io.github.sirready.ipaforge'
+    )
   })
 })

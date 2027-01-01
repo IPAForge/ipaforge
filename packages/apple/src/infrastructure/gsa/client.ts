@@ -37,7 +37,8 @@ export const clientProvidedData = (
   createDict([
     // Apple's own clients send these flags as strings.
     ['bootstrap', 'true'],
-    ['capp', deps.config.xcode.clientAppName],
+    // Apple's own clients say Xcode here; the headers name the real caller (refused as Xcode there since Jan 2027).
+    ['capp', 'Xcode'],
     ['icscrec', 'true'],
     ['loc', deps.config.locale],
     ['pbe', 'false'],
