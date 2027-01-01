@@ -31,11 +31,13 @@ export const DEFAULT_APPLE_CONFIG: AppleConfig = {
   xcode: {
     appInfo: 'com.apple.gs.xcode.auth',
     xcodeVersion: '27.0 (27A5218g)',
-    // Without the caller's name GrandSlam refuses `init` with -20970 (Dec 2026).
-    clientAppName: 'Xcode',
-    clientBundleId: 'com.apple.dt.Xcode',
-    // A placeholder serial; GrandSlam refuses `0` with -29004 (Dec 2026).
-    serialNumber: 'C02000000000'
+    // Without the caller's name GrandSlam refuses `init` with -20970 (Dec 2026). Claiming to be Xcode stopped
+    // working on 1 Jan 2027: the app names itself.
+    clientAppName: 'IPAForge',
+    clientBundleId: 'io.github.sirready.ipaforge',
+    // A placeholder serial: GrandSlam refuses `0` with -29004 (Dec 2026), and the all-zero `C02000000000` with
+    // -20970 (Jan 2027).
+    serialNumber: 'C02000010000'
   },
   remoteConfigUrl:
     'https://raw.githubusercontent.com/IPAForge/ipaforge/main/catalog/apple.json',
