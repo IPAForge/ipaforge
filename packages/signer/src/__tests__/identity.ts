@@ -82,7 +82,7 @@ export const createTestIdentity = async (
   certificate.subject = subject
   certificate.issuer = options.issuer ?? subject
   certificate.notBefore.value = new Date('2026-01-01T00:00:00Z')
-  certificate.notAfter.value = new Date('2027-01-01T00:00:00Z')
+  certificate.notAfter.value = new Date('2030-01-01T00:00:00Z')
   certificate.extensions = [
     new pkijs.Extension({
       extnID: OID_BASIC_CONSTRAINTS,
